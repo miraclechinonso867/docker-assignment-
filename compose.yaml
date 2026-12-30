@@ -1,0 +1,28 @@
+services:
+  web:
+    build: .
+    container_name: love-calculator
+    ports:
+      - "5000:5000"
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    depends_on:
+      - redis
+    networks:
+      - love-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: love-redis
+    volumes:
+      - redis-data:/data
+    networks:
+      - love-network
+
+volumes:
+  redis-data:
+
+networks:
+  love-network:
+    driver: bridge
