@@ -1,46 +1,101 @@
-Love Calculator
+# Love Calculator
 
-Application Description
+A web application built with Flask that generates compatibility percentages from two names. Redis handles the storage of calculation history, while Docker Compose coordinates the application and database containers.
 
-The Love Calculator is a Flask-based web application that accepts two names and generates a compatibility percentage. Redis is used to store the history of calculations.
+## Project Directory
 
-Building and Running the Application
+```text
+docker-assignment/
+│
+├── app.py
+├── requirements.txt
+├── Dockerfile
+├── compose.yaml
+├── README.md
+│
+└── screenshots/
+    ├── application-build.png
+    ├── docker-compose.png
+    ├── docker-images.png
+    ├── docker-network.png
+    ├── docker-volume.png
+    └── dockerhub-repository.png
+```
 
-Build the application image and start the services using:
+## Prerequisites
 
+Before running the project, ensure the following are installed:
+
+- Docker Engine
+- Docker Compose plugin
+
+## Running the Project
+
+### Step 1: Build the image and launch the services
+
+```bash
 docker compose up -d --build
+```
 
-Access the application at:
+### Step 2: Access the application
 
+Open the following address in your browser:
+
+```text
 http://localhost:5000
+```
 
-To stop the application, run:
+### Step 3: Verify the running containers and images
 
-docker compose down
-
-Docker Volume
-
-A named Docker volume, redis-data, is mounted at /data in the Redis container. It provides persistent storage for Redis data, allowing calculation history to remain available when the container is stopped or recreated.
-
-Container Communication
-
-The application uses a custom bridge network named love-network. Both the web and Redis containers are connected to this network. The web container communicates with Redis using the service name redis as its hostname.
-
-Starting the Application Using Docker Compose
-
-The compose.yaml file defines two services:
-
-web: Builds and runs the Flask application.
-redis: Runs the Redis database used to store calculation history.
-
-Start both services using:
-
-docker compose up -d
-
-Check their status using:
-
+```bash
 docker compose ps
+docker compose images
+```
 
-Docker Hub Repository
-https://hub.docker.com/r/udejimba5/love-calculator⁠
+### Step 4: Shut down the services
 
+```bash
+docker compose down
+```
+
+To remove the persistent volume and its stored data as well:
+
+```bash
+docker compose down -v
+```
+
+## Storage and Network Setup
+
+### Persistent Storage
+
+Redis uses a named volume called `redis-data`, mounted at `/data`. This allows calculation history to remain stored even when the Redis container is recreated, as long as the volume is not deleted.
+
+### Container Networking
+
+The project uses a custom bridge network named `love-network`. The Flask application and Redis service are connected through this network. The application reaches Redis through its service hostname, `redis`.
+
+## Services Defined in Docker Compose
+
+The Compose configuration contains two services:
+
+| Service | Purpose |
+|---|---|
+| `web` | Runs the Flask-based Love Calculator application. |
+| `redis` | Stores the application's calculation history. |
+
+## Docker Hub Image
+
+The application image is publicly available on Docker Hub:
+
+[Docker Hub Repository](https://hub.docker.com/r/udejimba5/love-calculator)
+
+## Project Screenshots
+
+The screenshots folder contains visual records of the project setup and execution:
+
+1. application-build.png
+2. docker-compose.png
+3. docker-images.png
+4. docker-network.png
+5. docker-volumes.png
+6. dockerhub-repository.png
